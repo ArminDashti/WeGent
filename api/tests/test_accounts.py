@@ -75,7 +75,7 @@ class AdminAccountTest(unittest.TestCase):
         admin = accounts.ensure_admin_account()
         self.assertTrue(admin["is_admin"])
         self.assertEqual(admin["kind"], "user")
-        self.assertEqual(admin["email"], "weather@weather.local")
+        self.assertEqual(admin["email"], "admin@wegent.local")
         self.assertEqual(admin["first_name"], "admin")
         self.assertEqual(admin["last_name"], "admin")
         self.assertEqual(admin["display_name"], "admin admin")
@@ -85,11 +85,11 @@ class AdminAccountTest(unittest.TestCase):
         self.assertEqual(public["first_name"], "admin")
         self.assertEqual(public["last_name"], "admin")
 
-        logged_in = accounts.login_account("weather@weather.local", "weather@weather.local")
+        logged_in = accounts.login_account("admin@wegent.local", "admin@wegent.local")
         self.assertIsNotNone(logged_in)
         self.assertEqual(logged_in[0]["id"], admin["id"])
         self.assertTrue(logged_in[0]["is_admin"])
-        self.assertIsNone(accounts.login_account("weather@weather.local", "wrong-password"))
+        self.assertIsNone(accounts.login_account("admin@wegent.local", "wrong-password"))
 
         # Seeding again must not duplicate or reset the password.
         again = accounts.ensure_admin_account()
