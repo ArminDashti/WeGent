@@ -147,7 +147,7 @@ live location lookups = 5, a manual sync = 10.
   the endpoint is disabled (404) while that env var is empty.
 - A default admin is seeded on startup (`ADMIN_EMAIL` / `ADMIN_PASSWORD` /
   `ADMIN_FIRST_NAME` / `ADMIN_LAST_NAME`; local defaults
-  `weather@weather.local` / `weather@weather.local` / `admin` / `admin`).
+  `admin@wegent.local` / `admin@wegent.local` / `admin` / `admin`).
   Only admins (`is_admin`) see the city page’s “Answer consensus” provider
   breakdown (section 4 on `/cities/:slug`); the API also omits
   `extras.providers` for everyone else.
