@@ -84,64 +84,6 @@ button:active:not(:disabled) {
   filter: invert(1) hue-rotate(180deg) brightness(1.2) contrast(0.9) saturate(0.65);
 }
 
-.wa-pin-icon {
-  background: transparent;
-  border: none;
-}
-
-/* Temperature-coloured glass pin: hover/focus reveals a name + condition card. */
-.wa-pin {
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 4px;
-  transition: opacity 180ms ease, filter 180ms ease;
-}
-
-.wa-pin--dim {
-  opacity: 0.25;
-  filter: saturate(0.3);
-}
-
-.wa-pin-card {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  max-width: 160px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--temp) 55%, transparent);
-  background: rgba(12, 13, 16, 0.82);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(4px) scale(0.94);
-  transition: opacity 160ms ease, transform 160ms ease;
-  pointer-events: none;
-}
-
-.wa-pin:hover .wa-pin-card,
-.wa-pin:focus-within .wa-pin-card,
-.wa-pin--active .wa-pin-card {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.wa-pin-name {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--fg);
-}
-
-.wa-pin-cond {
-  font-size: 10px;
-  color: var(--fg-muted);
-}
-
 /* Leaflet chrome follows the active theme via the shared CSS variables. */
 .leaflet-bar a {
   background: var(--bg-elevated);
@@ -163,94 +105,22 @@ button:active:not(:disabled) {
 }
 
 .wa-marker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px 5px 8px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--temp) 65%, transparent);
-  background: color-mix(in srgb, var(--temp) 20%, rgba(12, 13, 16, 0.85));
-  backdrop-filter: blur(8px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
   color: var(--fg);
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.25),
-    0 4px 14px rgba(0, 0, 0, 0.45),
-    0 0 14px color-mix(in srgb, var(--temp) 45%, transparent);
-  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
 .wa-marker:hover,
 .wa-marker:focus-visible {
-  transform: translateY(-2px) scale(1.1);
-  background: color-mix(in srgb, var(--temp) 38%, rgba(12, 13, 16, 0.88));
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.25),
-    0 8px 22px rgba(0, 0, 0, 0.55),
-    0 0 22px color-mix(in srgb, var(--temp) 70%, transparent);
-}
-
-.wa-marker-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--wx);
-  box-shadow: 0 0 6px var(--wx);
-  flex-shrink: 0;
-}
-
-.wa-pin-stem {
-  width: 2px;
-  height: 8px;
-  margin-top: -3px;
-  border-radius: 1px;
-  background: color-mix(in srgb, var(--temp) 75%, transparent);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--temp) 60%, transparent);
-}
-
-/* Leaflet chrome, themed to Cursor Dark */
-.wa-map .leaflet-bar {
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-}
-
-.wa-map .leaflet-bar a {
-  background: rgba(18, 18, 20, 0.9);
-  backdrop-filter: blur(8px);
-  color: var(--fg);
-  border-bottom-color: var(--border);
-  width: 34px;
-  height: 34px;
-  line-height: 34px;
-}
-
-.wa-map .leaflet-bar a:hover {
   background: var(--bg-selected);
-}
-
-.wa-map .leaflet-control-scale-line {
-  background: rgba(12, 13, 16, 0.7);
-  border-color: var(--fg-muted);
-  color: var(--fg-muted);
-  font-size: 10px;
-  backdrop-filter: blur(6px);
-}
-
-.wa-map .leaflet-control-attribution {
-  background: rgba(12, 13, 16, 0.65) !important;
-  color: var(--fg-placeholder) !important;
-  font-size: 9px;
-  padding: 2px 6px;
-  backdrop-filter: blur(6px);
-}
-
-.wa-map .leaflet-control-attribution a {
-  color: var(--fg-muted) !important;
+  border-color: var(--primary);
 }
 
 .light .wa-marker {
