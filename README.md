@@ -1,4 +1,4 @@
-# WeatherAgent
+# Wegent
 
 Iran-focused weather WebUI + REST API. Dark+ and light themes (sidebar toggle, follows the OS by default), SQLite cache. No login required — every visitor gets an automatic guest account and their usage is accounted (see [Accounts & usage accounting](#accounts--usage-accounting)).
 
@@ -91,7 +91,7 @@ re-fetch from the API every 15 minutes. The first sync runs at startup.
 cd api
 python -m venv .venv
 .\.venv\Scripts\pip install -r requirements.txt
-$env:SQLITE_PATH="..\data\weather.db"
+$env:SQLITE_PATH="..\data\wegent.db"
 .\.venv\Scripts\uvicorn app.main:app --host 127.0.0.1 --port 8780
 
 # WebUI
@@ -122,7 +122,7 @@ npm run dev
 ### Accounts & usage accounting
 
 Using the app never requires login. On the first API call the server creates
-a **guest account** for the caller (session cookie `wa_account`, also returned
+a **guest account** for the caller (session cookie `wegent_account`, also returned
 as the `X-Account-Token` response header for API clients, who can send it back
 as `Authorization: Bearer <token>`) and records every request in
 `usage_events` with a cost in units: cached reads = 1, city detail = 3,
@@ -138,9 +138,9 @@ live location lookups = 5, a manual sync = 10.
   the sign-in modal.
 - Registering **upgrades the same guest row**, so the usage history carries
   over; signing in is optional and only adds cross-device history.
-- API keys (`wa_…`) are minted per registered user from My account, shown
-  once, and stored hashed. Send one as `Authorization: Bearer wa_…` or
-  `X-API-Key: wa_…` to call the API as that user; revoke any time from the
+- API keys (`wegent_…`) are minted per registered user from My account, shown
+  once, and stored hashed. Send one as `Authorization: Bearer wegent_…` or
+  `X-API-Key: wegent_…` to call the API as that user; revoke any time from the
   same page.
 - Operators can get everyone’s totals (JSON) from
   `GET /api/admin/accounts` with header `X-Admin-Token: $ACCOUNTING_ADMIN_TOKEN`;

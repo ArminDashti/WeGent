@@ -20,10 +20,10 @@ export type RecentSearch =
   | { kind: "city"; slug: string; label: string; sublabel?: string }
   | { kind: "place"; place: SavedPlace };
 
-const FAVORITES_KEY = "wa_home_favorite_slugs";
-const SAVED_KEY = "wa_home_saved_places";
-const RECENT_KEY = "wa_home_recent_searches";
-const CITIES_CACHE_KEY = "wa_home_cities_cache";
+const FAVORITES_KEY = "wegent_home_favorite_slugs";
+const SAVED_KEY = "wegent_home_saved_places";
+const RECENT_KEY = "wegent_home_recent_searches";
+const CITIES_CACHE_KEY = "wegent_home_cities_cache";
 
 const MAX_SAVED_PLACES = 24;
 const MAX_RECENT = 8;

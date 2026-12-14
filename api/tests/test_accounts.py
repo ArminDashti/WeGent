@@ -7,7 +7,7 @@ import os
 import tempfile
 import unittest
 
-_DB = os.path.join(tempfile.mkdtemp(), "test-weather.db")
+_DB = os.path.join(tempfile.mkdtemp(), "test-wegent.db")
 os.environ["SQLITE_PATH"] = _DB
 
 from app import accounts  # noqa: E402
@@ -128,6 +128,16 @@ class ApiKeyTest(unittest.TestCase):
 
         with get_db() as conn:
             self.assertIsNone(accounts.resolve_presented_token(conn, accounts.API_KEY_PREFIX + "bogus"))
+
+        # Legacy wa_ keys (pre-rename) still resolve by hash.
+        legacy_key = "wa_" + full_key[len(accounts.API_KEY_PREFIX):] if len(full_key) > len(accounts.API_KEY_PREFIX) else "wa_legacy"
+        with get_db() as conn:
+            conn.execute(
+                "INSERT INTO api_keys (user_id, name, key_hash, key_prefix, created_at) VALUES (?, ?, ?, ?, ?)",
+                (user["id"], "legacy", accounts._hash_token(legacy_key), legacy_key[:11], accounts._iso(accounts._now())),
+            )
+        with get_db() as conn:
+            self.assertEqual(accounts.resolve_presented_token(conn, legacy_key)["id"], user["id"])
 
         # Another user cannot revoke it; the owner can, and it stops resolving.
         with get_db() as conn:

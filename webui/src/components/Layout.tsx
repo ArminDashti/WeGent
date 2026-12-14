@@ -123,7 +123,7 @@ export function Layout() {
             <div className="flex min-w-0 items-center gap-2">
               <CloudSun size={18} aria-hidden className="shrink-0 text-[var(--wx-partly)]" />
               <div className="min-w-0">
-                <div className="truncate text-sm font-semibold tracking-tight">WeatherAgent</div>
+                <div className="truncate text-sm font-semibold tracking-tight">Wegent</div>
                 <div className="truncate text-xs text-[var(--fg-muted)]">Iran weather</div>
               </div>
             </div>

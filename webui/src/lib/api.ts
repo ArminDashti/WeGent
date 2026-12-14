@@ -3,7 +3,7 @@ const API_BASE = import.meta.env.VITE_API_URL ?? "";
 /** Poll the API this often so open pages pick up each 15-min backend sync. */
 export const REFRESH_INTERVAL_MS = 15 * 60 * 1000;
 
-const TOKEN_KEY = "wa_account_token";
+const TOKEN_KEY = "wegent_account_token";
 
 function accountToken(): string | null {
   try {

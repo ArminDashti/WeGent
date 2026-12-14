@@ -1,4 +1,4 @@
-# WeatherAgent Design System
+# Wegent Design System
 
 ## Direction
 

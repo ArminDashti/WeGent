@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#141414" />
-    <title>WeatherAgent</title>
+    <title>Wegent</title>
     <script>
       // Apply the stored theme (or the OS preference) before first paint to avoid a flash.
       // Mirrors getStoredPreference/resolve logic in src/lib/theme.tsx — keep the key in sync.
       try {
-        var stored = localStorage.getItem("weatheragent-theme");
+        var stored = localStorage.getItem("wegent-theme");
         var preference =
           stored === "dark" || stored === "light" || stored === "system" ? stored : "system";
         var dark =

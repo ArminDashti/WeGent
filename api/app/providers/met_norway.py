@@ -11,7 +11,7 @@ from app.weather_codes import group_from_text
 URL = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
 TEHRAN = ZoneInfo("Asia/Tehran")
 # MET Norway asks every client to identify itself.
-USER_AGENT = "WeatherAgent/1.0 (github.com/ArminDashti/WeatherAgent)"
+USER_AGENT = "Wegent/1.0 (github.com/ArminDashti/Wegent)"
 
 
 def _symbol(entry: dict) -> str | None:
