@@ -43,7 +43,7 @@ async def lifespan(_app: FastAPI):
         sync_all_cities,
         "interval",
         minutes=settings.sync_interval_minutes,
-        id="weather-sync",
+        id="wegent-sync",
         replace_existing=True,
     )
     scheduler.start()
@@ -51,7 +51,7 @@ async def lifespan(_app: FastAPI):
     scheduler.shutdown(wait=False)
 
 
-app = FastAPI(title="WeatherAgent API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Wegent API", version="1.0.0", lifespan=lifespan)
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,

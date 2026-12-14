@@ -6,7 +6,7 @@ import { IranMap } from "../components/IranMap";
 import { api, REFRESH_INTERVAL_MS, type CitySummary } from "../lib/api";
 import { useTheme, type ResolvedTheme, type ThemePreference } from "../lib/theme";
 
-const MAP_THEME_STORAGE_KEY = "weatheragent-map-theme";
+const MAP_THEME_STORAGE_KEY = "wegent-map-theme";
 
 function getStoredMapTheme(): ThemePreference {
   try {

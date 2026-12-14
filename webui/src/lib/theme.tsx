@@ -12,7 +12,7 @@ import {
 export type ThemePreference = "system" | "dark" | "light";
 export type ResolvedTheme = "dark" | "light";
 
-export const THEME_STORAGE_KEY = "weatheragent-theme";
+export const THEME_STORAGE_KEY = "wegent-theme";
 
 const META_COLORS: Record<ResolvedTheme, string> = {
   dark: "#141414",

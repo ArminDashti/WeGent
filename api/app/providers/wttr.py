@@ -6,7 +6,7 @@ import httpx
 
 from app.weather_codes import group_from_text
 
-USER_AGENT = "WeatherAgent/1.0 (github.com/ArminDashti/WeatherAgent)"
+USER_AGENT = "Wegent/1.0 (github.com/ArminDashti/Wegent)"
 
 
 def _f(value):

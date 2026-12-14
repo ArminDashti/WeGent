@@ -141,8 +141,8 @@ export function MyAccountPage() {
           API keys
         </h2>
         <p className="mt-1 text-sm text-[var(--fg-muted)]">
-          Send a key as <code className="font-mono text-xs">Authorization: Bearer wa_…</code> or{" "}
-          <code className="font-mono text-xs">X-API-Key: wa_…</code> to use the API as yourself.
+          Send a key as <code className="font-mono text-xs">Authorization: Bearer wegent_…</code> or{" "}
+          <code className="font-mono text-xs">X-API-Key: wegent_…</code> to use the API as yourself.
         </p>
 
         <form onSubmit={onCreateKey} className="mt-3 flex max-w-md gap-2">

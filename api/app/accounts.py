@@ -5,7 +5,7 @@ row in ``users`` plus a session cookie / bearer token) on the first API call
 and meters every request into ``usage_events``. Registering upgrades that
 same guest row, so a visitor keeps their usage history; logging in is purely
 optional and never blocks weather endpoints. Registered users manage their
-profile, usage and personal API keys (``wa_…``, sent as ``Bearer`` or
+profile, usage and personal API keys (``wegent_…``, sent as ``Bearer`` or
 ``X-API-Key``) from their account area; guests cannot mint keys.
 """
 
@@ -23,8 +23,8 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from app.config import settings
 from app.db import get_db
 
-COOKIE_NAME = "wa_account"
-API_KEY_PREFIX = "wa_"
+COOKIE_NAME = "wegent_account"
+API_KEY_PREFIX = "wegent_"
 _PBKDF2_ITERATIONS = 210_000
 
 router = APIRouter()
@@ -139,7 +139,7 @@ def resolve_token(conn, token: str | None) -> dict | None:
 def extract_token(request: Request) -> str | None:
     """Bearer / X-API-Key / X-Account-Token header wins, then the session cookie.
 
-    The bearer value may be a session token or a per-user API key (``wa_…``);
+    The bearer value may be a session token or a per-user API key (``wegent_…``);
     both are resolved by :func:`resolve_presented_token`.
     """
     authorization = request.headers.get("authorization", "")
@@ -189,7 +189,9 @@ def resolve_api_key(conn, key: str) -> dict | None:
 
 def resolve_presented_token(conn, token: str | None) -> dict | None:
     user = resolve_token(conn, token)
-    if user is None and token and token.startswith(API_KEY_PREFIX):
+    # shortcut: legacy wa_ keys (pre-Wegent rename) still resolve by hash;
+    # drop "wa_" once every issued key has been re-minted as wegent_.
+    if user is None and token and token.startswith((API_KEY_PREFIX, "wa_")):
         user = resolve_api_key(conn, token)
     return user
 

@@ -1,4 +1,4 @@
-# WeatherAgent — AI (LLM) vs Deterministic Consensus Comparison
+# Wegent — AI (LLM) vs Deterministic Consensus Comparison
 
 - Cities compared: 18 (LLM applied in 18)
 - Avg time per city: deterministic 8.1s vs with-AI 17.9s

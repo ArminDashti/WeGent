@@ -10,7 +10,7 @@
 
 **THESIS:** Now-strip, then time — current conditions dominate the first viewport; equal-weight card grids are refused.
 
-**OWN-WORLD:** Cursor Dark from `design-system/weatheragent/MASTER.md` — `--bg-chrome`, `--border`, 8px radius, Inter, Lucide, `--wx-*` glyph colors. No second brand.
+**OWN-WORLD:** Cursor Dark from `design-system/wegent/MASTER.md` — `--bg-chrome`, `--border`, 8px radius, Inter, Lucide, `--wx-*` glyph colors. No second brand.
 
 **STORY:** Visitor lands from the map, confirms city + now temp at a glance, reads dense metrics, then hourly and daily.
 

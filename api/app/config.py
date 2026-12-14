@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    sqlite_path: str = "data/weather.db"
+    sqlite_path: str = "data/wegent.db"
     sync_interval_minutes: int = 15
     extras_ttl_minutes: int = 15
     cors_origins: str = "http://localhost:8781,http://127.0.0.1:8781"

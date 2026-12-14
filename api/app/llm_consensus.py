@@ -88,7 +88,7 @@ def build_payload(results: list[dict], current: dict, daily: list[dict], lat: fl
 def _system_prompt() -> str:
     codes = ", ".join(str(c) for c in sorted(CODES))
     return (
-        "You are the final weather-consensus engine for WeatherAgent. You receive "
+        "You are the final weather-consensus engine for Wegent. You receive "
         "normalized current conditions and 7-day daily forecasts from several "
         "weather providers (error = that provider failed; reference = stale "
         "reanalysis, discount it), plus a deterministic trimmed-mean consensus "
@@ -158,9 +158,9 @@ async def fetch_decision(results: list[dict], current: dict, daily: list[dict], 
     headers = {
         "Authorization": f"Bearer {settings.opencode_api_key}",
         "Content-Type": "application/json",
-        "User-Agent": "WeatherAgent/1.0",
+        "User-Agent": "Wegent/1.0",
         # Stable per-location session id (routing/prompt-cache hint per Go docs).
-        "x-opencode-session": f"weatheragent-{lat:.2f}-{lon:.2f}",
+        "x-opencode-session": f"wegent-{lat:.2f}-{lon:.2f}",
     }
     url = f"{settings.opencode_base_url.rstrip('/')}/chat/completions"
     async with httpx.AsyncClient(timeout=settings.llm_timeout_seconds) as client:
