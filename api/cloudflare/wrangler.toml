@@ -1,0 +1,18 @@
+name = "wegent-api"
+main = "src/index.ts"
+compatibility_date = "2026-08-31"
+workers_dev = true
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "a8615f05c64a41acb799ebf42860497f"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+CORS_ORIGINS = "http://localhost:8781,http://127.0.0.1:8781,https://wegent.armindashti.workers.dev"
