@@ -28,11 +28,14 @@ import {
   Wind,
 } from "lucide-react";
 import { toast } from "sonner";
-import { PrecipChance } from "../components/PrecipChance";
-import { WeatherBackdrop } from "../components/WeatherBackdrop";
-import { api, REFRESH_INTERVAL_MS, type CityDetail } from "../lib/api";
-import { aqiLabel, range, temp } from "../lib/format";
-import { weatherGlyph } from "../lib/weatherIcon";
+import { PrecipChance } from "@/components/PrecipChance";
+import { WeatherBackdrop } from "@/components/WeatherBackdrop";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { api, REFRESH_INTERVAL_MS, type CityDetail } from "@/lib/api";
+import { aqiLabel, range, temp } from "@/lib/format";
+import { weatherGlyph } from "@/lib/weatherIcon";
 
 type LoadState =
   | { status: "loading" }
@@ -116,10 +119,10 @@ export function CityPage() {
   if (state.status === "loading") {
     return (
       <div className="w-full space-y-4 p-4 sm:p-6" aria-busy="true" aria-live="polite">
-        <div className="h-4 w-28 animate-pulse rounded bg-[var(--bg-chrome)]" />
-        <div className="h-28 animate-pulse rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)]" />
-        <div className="h-16 animate-pulse rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)]" />
-        <div className="flex items-center gap-2 text-sm text-[var(--fg-muted)]">
+        <Skeleton className="h-4 w-28" />
+        <Skeleton className="h-28 rounded-lg" />
+        <Skeleton className="h-16 rounded-lg" />
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 size={16} className="animate-spin text-[var(--wx-rain)]" aria-hidden />
           Loading city…
         </div>
@@ -130,20 +133,18 @@ export function CityPage() {
   if (state.status === "error") {
     return (
       <div className="w-full p-4 sm:p-6">
-        <div
-          role="alert"
-          className="rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-5"
-        >
+        <Card role="alert" className="p-5">
           <h1 className="text-lg font-semibold">Could not load this city</h1>
-          <p className="mt-1 text-sm text-[var(--fg-muted)]">{state.message}</p>
-          <button
+          <p className="mt-1 text-sm text-muted-foreground">{state.message}</p>
+          <Button
             type="button"
-            className="mt-4 inline-flex h-10 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-medium hover:bg-[var(--bg-hover)]"
+            variant="outline"
+            className="mt-4"
             onClick={() => slug && void load(slug)}
           >
             Retry
-          </button>
-        </div>
+          </Button>
+        </Card>
       </div>
     );
   }
@@ -217,7 +218,7 @@ export function CityPage() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: "spring", bounce: 0, duration: 0.4 }}
     >
-      <header className="relative mb-3 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4 sm:p-5">
+      <Card className="relative mb-3 gap-0 overflow-hidden p-4 sm:p-5">
         <WeatherBackdrop
           code={current?.weather_code}
           isDay={current?.is_day}
@@ -229,21 +230,21 @@ export function CityPage() {
         <div className="relative flex flex-col gap-4">
           <div className="flex flex-wrap items-start">
             <motion.div
-              className="max-w-full min-w-0 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 shadow-sm"
+              className="max-w-full min-w-0 rounded-xl border border-border bg-popover px-4 py-3 shadow-sm"
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ type: "spring", bounce: 0, duration: 0.45 }}
             >
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{city.name_en}</h1>
               {city.name_fa ? (
-                <p className="fa mt-0.5 text-base text-[var(--fg-muted)]" dir="rtl">
+                <p className="fa mt-0.5 text-base text-muted-foreground" dir="rtl">
                   {city.name_fa}
                 </p>
               ) : null}
             </motion.div>
             {current ? (
               <motion.div
-                className="relative z-10 -mt-5 ml-8 flex max-w-[calc(100%-2rem)] min-w-0 flex-wrap items-end gap-4 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 shadow-md sm:-ml-6 sm:mt-10 sm:max-w-none"
+                className="relative z-10 -mt-5 ml-8 flex max-w-[calc(100%-2rem)] min-w-0 flex-wrap items-end gap-4 rounded-xl border border-border bg-popover px-4 py-3 shadow-md sm:-ml-6 sm:mt-10 sm:max-w-none"
                 initial={{ opacity: 0, x: 16, y: 8 }}
                 animate={{ opacity: 1, x: 0, y: 0 }}
                 transition={{ type: "spring", bounce: 0.25, duration: 0.5, delay: 0.08 }}
@@ -258,16 +259,16 @@ export function CityPage() {
                 <div className="pb-1">
                   <div className="text-sm font-medium">{current.label_en}</div>
                   {current.label_fa ? (
-                    <div className="fa text-sm text-[var(--fg-muted)]" dir="rtl">
+                    <div className="fa text-sm text-muted-foreground" dir="rtl">
                       {current.label_fa}
                     </div>
                   ) : null}
-                  <div className="mt-0.5 flex items-center gap-1 text-xs text-[var(--fg-muted)]">
+                  <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                     <Thermometer size={12} aria-hidden className="text-[var(--wx-temp)]" />
                     Feels like {temp(current.feels_like_c)}
                   </div>
                   {daily[0]?.precip_probability_pct != null ? (
-                    <div className="mt-0.5 flex items-center gap-1 text-xs text-[var(--fg-muted)]">
+                    <div className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
                       <PrecipChance
                         pct={daily[0].precip_probability_pct}
                         code={daily[0].weather_code}
@@ -279,7 +280,7 @@ export function CityPage() {
               </motion.div>
             ) : (
               <motion.p
-                className="ml-4 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--fg-muted)] shadow-sm"
+                className="ml-4 rounded-xl border border-border bg-popover px-4 py-3 text-sm text-muted-foreground shadow-sm"
                 initial={{ opacity: 0, x: 16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ type: "spring", bounce: 0, duration: 0.45, delay: 0.08 }}
@@ -289,20 +290,17 @@ export function CityPage() {
             )}
           </div>
         </div>
-      </header>
+      </Card>
 
-      <section
-        aria-label="Current metrics"
-        className="mb-6 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)]"
-      >
+      <Card aria-label="Current metrics" className="mb-6 gap-0 overflow-hidden p-0">
         <ul className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
           {metrics.map((m, i) => (
             <MetricCell key={m.label} {...m} edge={i % 2 === 1} />
           ))}
         </ul>
-      </section>
+      </Card>
 
-      <section className="mb-6 rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4">
+      <Card className="mb-6 gap-0 p-4">
         <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold">
           <Clock size={16} aria-hidden className="text-[var(--wx-partly)]" />
           Next 24 hours
@@ -333,17 +331,17 @@ export function CityPage() {
                 key={h.time}
                 className="flex w-14 shrink-0 flex-col items-center gap-1 px-1 py-1.5 text-center text-xs"
               >
-                <span className="text-[var(--fg-muted)]">{h.time.slice(11, 16)}</span>
+                <span className="text-muted-foreground">{h.time.slice(11, 16)}</span>
                 <HourWeather size={16} aria-hidden className={hourColor} />
                 <span className="tabular-nums font-semibold">{temp(h.temp_c)}</span>
-                <PrecipChance pct={h.precip_probability_pct} code={h.weather_code} className="text-[10px] text-[var(--fg-muted)]" />
+                <PrecipChance pct={h.precip_probability_pct} code={h.weather_code} className="text-[10px] text-muted-foreground" />
               </div>
             );
           })}
         </div>
-      </section>
+      </Card>
 
-      <section className="mb-6 rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4">
+      <Card className="mb-6 gap-0 p-4">
         <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold">
           <ChartArea size={16} aria-hidden className="text-[var(--wx-temp)]" />
           7-day temperatures
@@ -383,7 +381,7 @@ export function CityPage() {
             </AreaChart>
           </ResponsiveContainer>
         </div>
-        <div className="mt-4 divide-y divide-[var(--border)]">
+        <div className="mt-4 divide-y divide-border">
           {daily.map((d) => {
             const { Icon: DayWeather, className: dayColor } = weatherGlyph(d.weather_code);
             return (
@@ -391,7 +389,7 @@ export function CityPage() {
                 key={d.date}
                 className="flex items-center justify-between gap-3 py-2.5 text-sm first:pt-0 last:pb-0"
               >
-                <span className="w-24 shrink-0 text-[var(--fg-muted)]">{d.date}</span>
+                <span className="w-24 shrink-0 text-muted-foreground">{d.date}</span>
                 <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 tabular-nums font-medium">
                   <DayWeather size={14} aria-hidden className={dayColor} />
                   {range(d.temp_max_c, d.temp_min_c)}
@@ -399,18 +397,18 @@ export function CityPage() {
                 <PrecipChance
                   pct={d.precip_probability_pct}
                   code={d.weather_code}
-                  className="w-12 shrink-0 text-xs text-[var(--fg-muted)]"
+                  className="w-12 shrink-0 text-xs text-muted-foreground"
                 />
-                <span className="truncate text-xs text-[var(--fg-muted)]">{d.label_en}</span>
+                <span className="truncate text-xs text-muted-foreground">{d.label_en}</span>
               </div>
             );
           })}
         </div>
-      </section>
+      </Card>
 
       {isAdmin ? (
-      <section className="rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] px-4 py-3">
-        <div className="mb-2 flex flex-wrap items-baseline gap-2 text-xs font-medium text-[var(--fg-muted)]">
+      <Card className="gap-0 px-4 py-3">
+        <div className="mb-2 flex flex-wrap items-baseline gap-2 text-xs font-medium text-muted-foreground">
           <Layers size={14} aria-hidden className="text-[var(--wx-vis)]" />
           Answer consensus
           <span className="font-normal">
@@ -431,14 +429,14 @@ export function CityPage() {
                 return (
                   <div
                     key={key}
-                    className="flex items-baseline justify-between gap-2 border-b border-[var(--border)]/60 py-1"
+                    className="flex items-baseline justify-between gap-2 border-b border-border/60 py-1"
                   >
-                    <span className="truncate text-[var(--fg-muted)]" title={key}>
+                    <span className="truncate text-muted-foreground" title={key}>
                       {PROVIDER_LABELS[key] ?? key}
                     </span>
                     <span
                       className={
-                        ok ? "shrink-0 tabular-nums text-[var(--success)]" : "shrink-0 text-[var(--fg-muted)]"
+                        ok ? "shrink-0 tabular-nums text-[var(--success)]" : "shrink-0 text-muted-foreground"
                       }
                       title={member.error ?? undefined}
                     >
@@ -448,7 +446,7 @@ export function CityPage() {
                 );
               })}
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[var(--fg-muted)]">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
               {tempSpread?.spread != null && tempSpread.sources ? (
                 <span>
                   Temperature spread ±{Math.round(tempSpread.spread)}° across {tempSpread.sources} services
@@ -460,9 +458,9 @@ export function CityPage() {
             </div>
           </>
         ) : (
-          <p className="text-xs text-[var(--fg-muted)]">Provider breakdown appears after the next sync.</p>
+          <p className="text-xs text-muted-foreground">Provider breakdown appears after the next sync.</p>
         )}
-      </section>
+      </Card>
       ) : null}
     </motion.div>
   );
@@ -538,7 +536,7 @@ function HourlyTooltip({
     },
   ];
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-2 text-[var(--fg)] shadow-lg">
+    <div className="rounded-lg border border-border bg-popover px-3 py-2 text-[var(--fg)] shadow-lg">
       <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold">
         <WxIcon size={14} aria-hidden className={wxColor} />
         {label}
@@ -546,7 +544,7 @@ function HourlyTooltip({
       <dl className="space-y-1 text-xs">
         {rows.map((r) => (
           <div key={r.label} className="flex items-center justify-between gap-4">
-            <dt className="flex items-center gap-1 text-[var(--fg-muted)]">
+            <dt className="flex items-center gap-1 text-muted-foreground">
               <r.icon size={12} aria-hidden className={r.iconClass} />
               {r.label}
             </dt>
@@ -573,11 +571,11 @@ function MetricCell({
 }) {
   return (
     <li
-      className={`border-[var(--border)] px-3 py-2.5 ${
+      className={`border-border px-3 py-2.5 ${
         edge ? "border-l" : ""
       } sm:border-l sm:[&:nth-child(4n+1)]:border-l-0 lg:[&:nth-child(4n+1)]:border-l lg:[&:nth-child(8n+1)]:border-l-0`}
     >
-      <div className="flex items-center gap-1 text-[11px] leading-tight text-[var(--fg-muted)]">
+      <div className="flex items-center gap-1 text-[11px] leading-tight text-muted-foreground">
         <Icon size={12} aria-hidden className={iconClass} />
         {label}
       </div>

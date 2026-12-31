@@ -1,6 +1,35 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
+@import "tw-animate-css";
 @import "./styles/cursor-theme.css";
 @import "leaflet/dist/leaflet.css";
+
+/* shadcn/ui design tokens mapped onto the Cursor Dark / Light palette
+   (src/styles/cursor-theme.css). Both .dark and .light keep working because
+   every token resolves to the existing --bg/--fg/--border/--primary variables. */
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--bg-chrome);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--bg-elevated);
+  --color-popover-foreground: var(--fg);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-fg);
+  --color-accent: var(--bg-hover);
+  --color-accent-foreground: var(--fg);
+  --color-muted-foreground: var(--fg-muted);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
 
 /* Class-based dark mode (`.dark` on <html>, set by lib/theme.tsx) instead of the OS media query. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -12,8 +41,6 @@
   --color-elevated: var(--bg-elevated);
   --color-fg: var(--fg);
   --color-muted: var(--fg-muted);
-  --color-border: var(--border);
-  --color-primary: var(--primary);
   --color-primary-fg: var(--primary-fg);
   --color-link: var(--link);
   --color-danger: var(--danger);
@@ -77,7 +104,7 @@ button:active:not(:disabled) {
   font: inherit;
 }
 
-/* Free OSM tiles → dark look without Carto/Stadia API keys. Markers stay in marker-pane.
+/* Free OSM tiles â†’ dark look without Carto/Stadia API keys. Markers stay in marker-pane.
    Scoped to the map's own theme class (src/pages/MapPage.tsx), not the app theme:
    the user can pick a light or dark map independently. Light keeps tiles as-is. */
 .wa-map-dark .leaflet-tile-pane {
@@ -147,7 +174,7 @@ button:active:not(:disabled) {
   pointer-events: none;
 }
 
-/* Sky: a full painted gradient per kind × day/night (--sky1 top → --sky3
+/* Sky: a full painted gradient per kind Ã— day/night (--sky1 top â†’ --sky3
    horizon). Day must read as daylight and night as night in both app
    themes, so these are scenic colours, not theme variables. */
 .wx-backdrop {
@@ -336,7 +363,7 @@ button:active:not(:disabled) {
 .wx-backdrop[data-kind="storm"] .wx-cloud {
   background: color-mix(in srgb, var(--wx-cloud) 26%, transparent);
 }
-/* Clouds lit by day, dark silhouettes at night — over the painted sky */
+/* Clouds lit by day, dark silhouettes at night â€” over the painted sky */
 .wx-backdrop[data-night="false"] .wx-cloud {
   background: color-mix(in srgb, #ffffff 68%, transparent);
 }
@@ -414,7 +441,7 @@ button:active:not(:disabled) {
   }
 }
 
-/* Rain streaks (drizzle reuses them, slower and sparser — see WeatherBackdrop) */
+/* Rain streaks (drizzle reuses them, slower and sparser â€” see WeatherBackdrop) */
 .wx-drop {
   position: absolute;
   top: -24px;
@@ -626,7 +653,7 @@ button:active:not(:disabled) {
 .wx-smog {
   position: absolute;
   inset: 0;
-  /* Haze hugs the horizon — it must not brown-out the whole sky (Ahvaz) */
+  /* Haze hugs the horizon â€” it must not brown-out the whole sky (Ahvaz) */
   background: linear-gradient(
     to bottom,
     transparent 42%,
@@ -949,3 +976,20 @@ button:active:not(:disabled) {
     animation: none !important;
   }
 }
+/* --- shadcn/ui base layer --- */
+@layer base {
+  :root {
+    --radius: 0.5rem;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 35%, transparent);
+  }
+}
+
+/* Radix dialog/tabs enter animations respect prefers-reduced-motion via the
+   global reduced-motion rule above (animation-duration is clamped there). */
