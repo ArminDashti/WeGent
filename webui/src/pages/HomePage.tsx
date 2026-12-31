@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import {
@@ -142,7 +142,7 @@ export function HomePage() {
       saveCitiesCache(data.cities);
     } catch (e) {
       console.error(e);
-      if (!silent) toast.error("Failed to load cities â€” showing saved copy if available");
+      if (!silent) toast.error("Failed to load cities — showing saved copy if available");
       setLoadError(true);
     } finally {
       setLoading(false);
@@ -176,7 +176,7 @@ export function HomePage() {
       .searchPlaces(debouncedQuery, 10)
       .then((res) => {
         if (requestId !== searchRequestId.current) return;
-        // The dashboard searches Iran only â€” drop any same-name places abroad.
+        // The dashboard searches Iran only — drop any same-name places abroad.
         setRemoteHits(res.results.filter((hit) => hit.country === "Iran"));
       })
       .catch((e) => {
@@ -341,13 +341,13 @@ export function HomePage() {
         <div className="relative p-5 sm:p-7">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             <Sparkles size={13} aria-hidden className="text-[var(--wx-partly)]" />
-            {greeting} Â· {dateLine} Â· Tehran {clock}
+            {greeting} · {dateLine} · Tehran {clock}
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
             Iran weather, at a glance
           </h1>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-            Search any city or town in Iran â€” or pick up where you left off. Your places are
+            Search any city or town in Iran — or pick up where you left off. Your places are
             saved in this browser.
           </p>
 
@@ -370,7 +370,7 @@ export function HomePage() {
                   aria-expanded={dropdownOpen}
                   aria-controls="home-search-options"
                   aria-label="Search cities in Iran"
-                  placeholder="Search any city in Iranâ€¦ e.g. Rasht, Yazd, ØªÙ‡Ø±Ø§Ù†"
+                  placeholder="Search any city in Iran… e.g. Rasht, Yazd, تهران"
                   className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--fg-placeholder)]"
                 />
                 {remoteLoading ? (
@@ -441,7 +441,7 @@ export function HomePage() {
                               <MapPin size={15} aria-hidden className="shrink-0 text-[var(--wx-partly)]" />
                               <span className="min-w-0 flex-1 truncate font-medium">{item.place.name}</span>
                               <span className="truncate text-xs text-muted-foreground">
-                                {[item.place.admin1, item.place.country].filter(Boolean).join(" Â· ")}
+                                {[item.place.admin1, item.place.country].filter(Boolean).join(" · ")}
                               </span>
                             </button>
                           ),
@@ -490,7 +490,7 @@ export function HomePage() {
                       </p>
                       {remoteLoading ? (
                         <p className="flex items-center gap-2 px-2 py-2.5 text-sm text-muted-foreground">
-                          <Loader2 size={15} className="animate-spin" aria-hidden /> Searching Iranâ€¦
+                          <Loader2 size={15} className="animate-spin" aria-hidden /> Searching Iran…
                         </p>
                       ) : remoteHits.length ? (
                         remoteHits.map((hit, i) => {
@@ -515,7 +515,7 @@ export function HomePage() {
                               <span className="min-w-0 flex-1 truncate">
                                 <span className="font-medium">{hit.name ?? "Unknown place"}</span>
                                 <span className="ml-2 truncate text-xs text-muted-foreground">
-                                  {[hit.admin1, hit.country, population].filter(Boolean).join(" Â· ")}
+                                  {[hit.admin1, hit.country, population].filter(Boolean).join(" · ")}
                                 </span>
                               </span>
                               <span className="shrink-0 text-xs font-medium text-[var(--link)]">
@@ -526,7 +526,7 @@ export function HomePage() {
                         })
                       ) : remoteDone ? (
                         <p className="px-2 py-2.5 text-sm text-muted-foreground">
-                          No places in Iran match â€œ{debouncedQuery}â€.
+                          No places in Iran match “{debouncedQuery}”.
                         </p>
                       ) : null}
                     </>
@@ -585,7 +585,7 @@ export function HomePage() {
       {fromCache && loadError ? (
         <p className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground" role="status">
           <Clock size={13} aria-hidden />
-          Live refresh failed â€” showing the copy saved in this browser from your last visit.
+          Live refresh failed — showing the copy saved in this browser from your last visit.
         </p>
       ) : null}
 
@@ -596,7 +596,7 @@ export function HomePage() {
             <Bookmark size={16} aria-hidden className="text-[var(--wx-partly)]" />
             Saved in this browser
             <span className="text-xs font-normal text-muted-foreground">
-              Places you opened from search â€” stored locally, no account needed
+              Places you opened from search — stored locally, no account needed
             </span>
           </h2>
           <div className="scrollbar-thin flex gap-3 overflow-x-auto pb-1">
@@ -613,10 +613,10 @@ export function HomePage() {
                   >
                     <span className="block truncate font-semibold">{place.name}</span>
                     <span className="mt-0.5 block truncate text-xs text-muted-foreground">
-                      {[place.admin1, place.country].filter(Boolean).join(" Â· ") || "Iran"}
+                      {[place.admin1, place.country].filter(Boolean).join(" · ") || "Iran"}
                     </span>
                     <span className="mt-1 block text-[11px] text-muted-foreground tabular-nums">
-                      {place.lat.toFixed(2)}Â°, {place.lon.toFixed(2)}Â°
+                      {place.lat.toFixed(2)}°, {place.lon.toFixed(2)}°
                     </span>
                   </button>
                   <button
@@ -640,13 +640,13 @@ export function HomePage() {
           icon={Flame}
           iconClass="text-[var(--wx-temp)]"
           label="Hottest now"
-          value={hottest ? `${hottest.name_en} Â· ${temp(hottest.temp_c)}` : "â€”"}
+          value={hottest ? `${hottest.name_en} · ${temp(hottest.temp_c)}` : "—"}
         />
         <KpiTile
           icon={Snowflake}
           iconClass="text-[var(--wx-snow)]"
           label="Coldest now"
-          value={coldest ? `${coldest.name_en} Â· ${temp(coldest.temp_c)}` : "â€”"}
+          value={coldest ? `${coldest.name_en} · ${temp(coldest.temp_c)}` : "—"}
         />
         <KpiTile
           icon={Wind}
@@ -654,15 +654,15 @@ export function HomePage() {
           label="Windiest now"
           value={
             windiest
-              ? `${windiest.name_en} Â· ${windiest.wind_kmh != null ? Math.round(windiest.wind_kmh) : "â€”"} km/h`
-              : "â€”"
+              ? `${windiest.name_en} · ${windiest.wind_kmh != null ? Math.round(windiest.wind_kmh) : "—"} km/h`
+              : "—"
           }
         />
         <KpiTile
           icon={Gauge}
           iconClass="text-[var(--wx-vis)]"
           label="Cities tracked"
-          value={cities.length ? `${cities.length} cities` : "â€”"}
+          value={cities.length ? `${cities.length} cities` : "—"}
           sub={featured?.weather_updated_at ? `Updated ${featured.weather_updated_at.slice(11, 16)} UTC` : undefined}
         />
       </section>
@@ -675,7 +675,7 @@ export function HomePage() {
             Tracked cities
             {cities.length ? (
               <span className="text-xs font-normal text-muted-foreground">
-                {cities.length} cities Â· â˜… to keep favourites on top
+                {cities.length} cities · ★ to keep favourites on top
               </span>
             ) : null}
           </h2>
@@ -730,11 +730,11 @@ export function HomePage() {
                     <div className="mt-3 flex items-center gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <Droplets size={12} aria-hidden className="text-[var(--wx-humidity)]" />
-                        {city.humidity != null ? `${Math.round(city.humidity)}%` : "â€”"}
+                        {city.humidity != null ? `${Math.round(city.humidity)}%` : "—"}
                       </span>
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <Wind size={12} aria-hidden className="text-[var(--wx-wind)]" />
-                        {city.wind_kmh != null ? `${Math.round(city.wind_kmh)} km/h` : "â€”"}
+                        {city.wind_kmh != null ? `${Math.round(city.wind_kmh)} km/h` : "—"}
                       </span>
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <Thermometer size={12} aria-hidden className="text-[var(--wx-temp)]" />
@@ -801,7 +801,7 @@ function CityGridSkeleton() {
       {Array.from({ length: 8 }, (_, i) => (
         <Skeleton key={i} className="h-28 rounded-lg" />
       ))}
-      <span className="sr-only">Loading citiesâ€¦</span>
+      <span className="sr-only">Loading cities…</span>
     </div>
   );
 }

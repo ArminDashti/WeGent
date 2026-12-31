@@ -1,4 +1,4 @@
-﻿import { useTheme, type ThemePreference } from "@/lib/theme";
+import { useTheme, type ThemePreference } from "@/lib/theme";
 import { Monitor, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 

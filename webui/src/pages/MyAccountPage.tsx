@@ -1,4 +1,4 @@
-﻿import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Check, Copy, KeyRound, Loader2, LogOut, UserRound } from "lucide-react";
 import { toast } from "sonner";

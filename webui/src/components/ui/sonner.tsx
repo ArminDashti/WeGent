@@ -1,4 +1,4 @@
-﻿import type * as React from "react";
+import type * as React from "react";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
 import { useTheme } from "@/lib/theme";
 

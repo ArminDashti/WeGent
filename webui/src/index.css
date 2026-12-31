@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 @import "tw-animate-css";
 @import "./styles/cursor-theme.css";
 @import "leaflet/dist/leaflet.css";
@@ -104,7 +104,7 @@ button:active:not(:disabled) {
   font: inherit;
 }
 
-/* Free OSM tiles â†’ dark look without Carto/Stadia API keys. Markers stay in marker-pane.
+/* Free OSM tiles → dark look without Carto/Stadia API keys. Markers stay in marker-pane.
    Scoped to the map's own theme class (src/pages/MapPage.tsx), not the app theme:
    the user can pick a light or dark map independently. Light keeps tiles as-is. */
 .wa-map-dark .leaflet-tile-pane {
@@ -174,7 +174,7 @@ button:active:not(:disabled) {
   pointer-events: none;
 }
 
-/* Sky: a full painted gradient per kind Ã— day/night (--sky1 top â†’ --sky3
+/* Sky: a full painted gradient per kind × day/night (--sky1 top → --sky3
    horizon). Day must read as daylight and night as night in both app
    themes, so these are scenic colours, not theme variables. */
 .wx-backdrop {
@@ -363,7 +363,7 @@ button:active:not(:disabled) {
 .wx-backdrop[data-kind="storm"] .wx-cloud {
   background: color-mix(in srgb, var(--wx-cloud) 26%, transparent);
 }
-/* Clouds lit by day, dark silhouettes at night â€” over the painted sky */
+/* Clouds lit by day, dark silhouettes at night — over the painted sky */
 .wx-backdrop[data-night="false"] .wx-cloud {
   background: color-mix(in srgb, #ffffff 68%, transparent);
 }
@@ -441,7 +441,7 @@ button:active:not(:disabled) {
   }
 }
 
-/* Rain streaks (drizzle reuses them, slower and sparser â€” see WeatherBackdrop) */
+/* Rain streaks (drizzle reuses them, slower and sparser — see WeatherBackdrop) */
 .wx-drop {
   position: absolute;
   top: -24px;
@@ -653,7 +653,7 @@ button:active:not(:disabled) {
 .wx-smog {
   position: absolute;
   inset: 0;
-  /* Haze hugs the horizon â€” it must not brown-out the whole sky (Ahvaz) */
+  /* Haze hugs the horizon — it must not brown-out the whole sky (Ahvaz) */
   background: linear-gradient(
     to bottom,
     transparent 42%,
