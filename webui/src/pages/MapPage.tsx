@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
-import { Loader2, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
-import clsx from "clsx";
+﻿import { useCallback, useEffect, useState } from "react";
+import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 import { toast } from "sonner";
-import { IranMap } from "../components/IranMap";
-import { api, REFRESH_INTERVAL_MS, type CitySummary } from "../lib/api";
-import { useTheme, type ResolvedTheme, type ThemePreference } from "../lib/theme";
+import { IranMap } from "@/components/IranMap";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { api, REFRESH_INTERVAL_MS, type CitySummary } from "@/lib/api";
+import { useTheme, type ResolvedTheme, type ThemePreference } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 
 const MAP_THEME_STORAGE_KEY = "wegent-map-theme";
 
@@ -13,7 +15,7 @@ function getStoredMapTheme(): ThemePreference {
     const value = localStorage.getItem(MAP_THEME_STORAGE_KEY);
     if (value === "dark" || value === "light" || value === "system") return value;
   } catch {
-    // Storage unavailable (private mode, sandbox) — fall through to system.
+    // Storage unavailable (private mode, sandbox) - fall through to system.
   }
   return "system";
 }
@@ -36,28 +38,25 @@ function MapThemeToggle({
     <div
       role="group"
       aria-label="Map theme"
-      className="flex gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] p-1 shadow-lg"
+      className="flex gap-1 rounded-lg border border-border bg-popover p-1 shadow-lg"
     >
       {MAP_THEME_OPTIONS.map(({ value: option, label, icon: Icon }) => {
         const active = value === option;
         return (
-          <button
+          <Button
             key={option}
             type="button"
+            variant={active ? "secondary" : "ghost"}
+            size="sm"
             aria-pressed={active}
             aria-label={`${label} map`}
             title={`${label} map`}
             onClick={() => onChange(option)}
-            className={clsx(
-              "inline-flex h-8 items-center justify-center gap-1.5 rounded-md px-2 text-xs font-medium whitespace-nowrap transition-colors duration-150",
-              active
-                ? "bg-[var(--bg-selected)] text-[var(--fg)]"
-                : "text-[var(--fg-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--fg)]",
-            )}
+            className={cn("h-8 gap-1.5 px-2 text-xs", active && "bg-[var(--bg-selected)]")}
           >
             <Icon size={14} aria-hidden className="shrink-0" />
             <span>{label}</span>
-          </button>
+          </Button>
         );
       })}
     </div>
@@ -75,7 +74,7 @@ export function MapPage() {
     try {
       localStorage.setItem(MAP_THEME_STORAGE_KEY, next);
     } catch {
-      // Storage unavailable — map theme still applies for this session.
+      // Storage unavailable - map theme still applies for this session.
     }
   }, []);
 
@@ -105,9 +104,9 @@ export function MapPage() {
   return (
     <div className="relative h-full min-h-0">
       {loading ? (
-        <div className="flex h-full items-center justify-center gap-2 text-[var(--fg-muted)]">
-          <Loader2 size={18} className="animate-spin text-[var(--wx-rain)]" aria-hidden />
-          Loading map…
+        <div className="h-full w-full p-4">
+          <Skeleton className="h-full w-full" />
+          <span className="sr-only">Loading map...</span>
         </div>
       ) : (
         <>

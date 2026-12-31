@@ -1,13 +1,19 @@
-import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+﻿import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { Loader2, UserRound, X } from "lucide-react";
+import { Loader2, UserRound } from "lucide-react";
 import { toast } from "sonner";
-import { api } from "../lib/api";
-
-const inputClass =
-  "h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)]";
-const buttonClass =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--wx-partly)] px-4 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { api } from "@/lib/api";
 
 type AuthMode = "login" | "register";
 
@@ -46,20 +52,6 @@ export function AuthModal({ onClose, initialMode = "login" }: { onClose: () => v
     };
   }, [navigate]);
 
-  // Close on Escape and lock body scroll while the dialog is open.
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") onClose();
-    }
-    document.addEventListener("keydown", onKey);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [onClose]);
-
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -80,106 +72,87 @@ export function AuthModal({ onClose, initialMode = "login" }: { onClose: () => v
     }
   }
 
-  function onBackdropMouseDown(e: MouseEvent) {
-    if (e.target === e.currentTarget) onClose();
-  }
-
   return (
-    <div
-      // z above Leaflet's panes/controls (up to 1000) so the map can't paint over the dialog.
-      className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      onMouseDown={onBackdropMouseDown}
+    <Dialog
+      open
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="auth-modal-title"
-        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-chrome)] p-5 shadow-2xl"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close sign-in"
-          className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--fg-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--fg)]"
-        >
-          <X size={18} aria-hidden />
-        </button>
-
-        <header className="mb-5 pr-10">
-          <h2 id="auth-modal-title" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+      <DialogContent aria-labelledby="auth-modal-title">
+        <DialogHeader>
+          <DialogTitle id="auth-modal-title">
             <UserRound size={20} aria-hidden className="text-[var(--wx-partly)]" />
             {mode === "register" ? "Create account" : "Sign in"}
-          </h2>
-          <p className="mt-1 text-sm text-[var(--fg-muted)]">
-            Optional — everything works without an account. Sign in or create one to keep your usage and API keys
-            across devices.
-          </p>
-        </header>
+          </DialogTitle>
+          <DialogDescription>
+            Optional - everything works without an account. Sign in or create one to keep your usage
+            and API keys across devices.
+          </DialogDescription>
+        </DialogHeader>
 
         {status === "loading" ? (
-          <p className="flex items-center gap-2 text-[var(--fg-muted)]">
+          <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <Loader2 size={16} className="animate-spin" aria-hidden />
-            Loading…
+            Loading...
           </p>
         ) : (
           <>
-            <div className="flex gap-2" role="tablist" aria-label="Account forms">
-              {(["login", "register"] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === m}
-                  onClick={() => setMode(m)}
-                  className={`inline-flex h-9 items-center rounded-lg px-3 text-sm ${
-                    mode === m
-                      ? "bg-[var(--bg-selected)] text-[var(--fg)]"
-                      : "text-[var(--fg-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--fg)]"
-                  }`}
-                >
-                  {m === "register" ? "Sign up" : "Sign in"}
-                </button>
-              ))}
-            </div>
-            <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-2">
+            <Tabs value={mode} onValueChange={(value) => setMode(value as AuthMode)}>
+              <TabsList aria-label="Account forms">
+                <TabsTrigger value="login">Sign in</TabsTrigger>
+                <TabsTrigger value="register">Sign up</TabsTrigger>
+              </TabsList>
+            </Tabs>
+
+            <form onSubmit={onSubmit} className="flex flex-col gap-3">
               {mode === "register" ? (
-                <input
-                  className={inputClass}
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Display name (optional)"
-                  autoComplete="name"
-                  autoFocus
-                />
+                <div className="grid gap-1.5">
+                  <Label htmlFor="auth-display-name">Display name</Label>
+                  <Input
+                    id="auth-display-name"
+                    value={displayName}
+                    onChange={(e) => setDisplayName(e.target.value)}
+                    placeholder="Optional"
+                    autoComplete="name"
+                    autoFocus
+                  />
+                </div>
               ) : null}
-              <input
-                className={inputClass}
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Email"
-                autoComplete="email"
-                autoFocus={mode === "login"}
-              />
-              <input
-                className={inputClass}
-                type="password"
-                required
-                minLength={mode === "register" ? 8 : 1}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === "register" ? "Password (8+ characters)" : "Password"}
-                autoComplete={mode === "register" ? "new-password" : "current-password"}
-              />
-              <button type="submit" disabled={busy} className={buttonClass}>
+              <div className="grid gap-1.5">
+                <Label htmlFor="auth-email">Email</Label>
+                <Input
+                  id="auth-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  autoComplete="email"
+                  autoFocus={mode === "login"}
+                />
+              </div>
+              <div className="grid gap-1.5">
+                <Label htmlFor="auth-password">Password</Label>
+                <Input
+                  id="auth-password"
+                  type="password"
+                  required
+                  minLength={mode === "register" ? 8 : 1}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={mode === "register" ? "8+ characters" : "Your password"}
+                  autoComplete={mode === "register" ? "new-password" : "current-password"}
+                />
+              </div>
+              <Button type="submit" size="lg" disabled={busy} className="mt-1 w-full">
                 {busy ? <Loader2 size={16} className="animate-spin" aria-hidden /> : null}
                 {mode === "register" ? "Create account" : "Sign in"}
-              </button>
+              </Button>
             </form>
           </>
         )}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

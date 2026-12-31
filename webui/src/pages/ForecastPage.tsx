@@ -1,11 +1,21 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, Loader2, MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "lucide-react";
 import { toast } from "sonner";
-import { PrecipChance } from "../components/PrecipChance";
-import { api, REFRESH_INTERVAL_MS, type ForecastResponse } from "../lib/api";
-import { range } from "../lib/format";
-import { weatherGlyph } from "../lib/weatherIcon";
+import { PrecipChance } from "@/components/PrecipChance";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { api, REFRESH_INTERVAL_MS, type ForecastResponse } from "@/lib/api";
+import { range } from "@/lib/format";
+import { weatherGlyph } from "@/lib/weatherIcon";
 
 export function ForecastPage() {
   const [data, setData] = useState<ForecastResponse | null>(null);
@@ -36,41 +46,44 @@ export function ForecastPage() {
           <CalendarDays size={22} aria-hidden className="text-[var(--wx-rain)]" />
           Forecast
         </h1>
-        <p className="mt-1 text-sm text-[var(--fg-muted)]">
+        <p className="mt-1 text-sm text-muted-foreground">
           City grid: today, tomorrow, and the next four weekdays
         </p>
       </header>
 
       {!data ? (
-        <p className="flex items-center gap-2 text-[var(--fg-muted)]">
-          <Loader2 size={16} className="animate-spin text-[var(--wx-rain)]" aria-hidden />
-          Loading…
-        </p>
+        <Card className="gap-3 p-4">
+          <Skeleton className="h-8 w-full" />
+          <Skeleton className="h-8 w-full" />
+          <Skeleton className="h-8 w-full" />
+          <Skeleton className="h-8 w-2/3" />
+          <span className="sr-only">Loading forecast...</span>
+        </Card>
       ) : (
-        <div className="scrollbar-thin overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)]">
-          <table className="w-full min-w-[720px] border-collapse text-sm">
-            <thead>
-              <tr className="bg-[var(--bg)] text-left text-[var(--fg-muted)]">
-                <th className="sticky left-0 z-10 bg-[var(--bg)] px-4 py-3 font-medium">
+        <Card className="overflow-hidden py-0">
+          <Table className="min-w-[720px]">
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead className="sticky left-0 z-10 bg-card">
                   <span className="inline-flex items-center gap-1.5">
                     <MapPin size={14} aria-hidden className="text-[var(--wx-rain)]" />
                     City
                   </span>
-                </th>
+                </TableHead>
                 {data.columns.map((col) => (
-                  <th key={col.key} className="px-3 py-3 font-medium">
-                    <div className="inline-flex items-center gap-1.5">
+                  <TableHead key={col.key}>
+                    <span className="inline-flex items-center gap-1.5">
                       <CalendarDays size={12} aria-hidden className="text-[var(--wx-partly)]" />
                       {col.label}
-                    </div>
-                  </th>
+                    </span>
+                  </TableHead>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {data.rows.map((row) => (
-                <tr key={row.slug} className="border-t border-[var(--border)] hover:bg-[var(--bg-hover)]">
-                  <td className="sticky left-0 z-10 bg-[var(--bg-chrome)] px-4 py-3">
+                <TableRow key={row.slug}>
+                  <TableCell className="sticky left-0 z-10 bg-card">
                     <Link
                       to={`/cities/${row.slug}`}
                       className="inline-flex items-center gap-1.5 font-medium text-[var(--link)] hover:underline"
@@ -79,36 +92,36 @@ export function ForecastPage() {
                       {row.name_en}
                     </Link>
                     {row.name_fa ? (
-                      <div className="fa text-xs text-[var(--fg-muted)]" dir="rtl">
+                      <div className="fa text-xs text-muted-foreground" dir="rtl">
                         {row.name_fa}
                       </div>
                     ) : null}
-                  </td>
+                  </TableCell>
                   {data.columns.map((col) => {
                     const cell = row.days[col.key];
                     const { Icon: Weather, className: wxColor } = weatherGlyph(cell?.weather_code);
                     return (
-                      <td key={col.key} className="px-3 py-3 align-top">
+                      <TableCell key={col.key}>
                         <div className="mb-1 flex items-center gap-1.5">
                           <Weather size={16} aria-hidden className={wxColor} />
                           <span className="font-semibold tabular-nums">
                             {range(cell?.temp_max_c, cell?.temp_min_c)}
                           </span>
                         </div>
-                        <div className="text-xs text-[var(--fg-muted)]">{cell?.label_en ?? "—"}</div>
+                        <div className="text-xs text-muted-foreground">{cell?.label_en ?? "-"}</div>
                         <PrecipChance
                           pct={cell?.precip_probability_pct}
                           code={cell?.weather_code}
-                          className="mt-0.5 text-xs text-[var(--fg-muted)]"
+                          className="mt-0.5 text-xs text-muted-foreground"
                         />
-                      </td>
+                      </TableCell>
                     );
                   })}
-                </tr>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </div>
+            </TableBody>
+          </Table>
+        </Card>
       )}
     </div>
   );
