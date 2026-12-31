@@ -2,19 +2,26 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { Check, Copy, KeyRound, Loader2, LogOut, UserRound } from "lucide-react";
 import { toast } from "sonner";
+import { Badge } from "../components/ui/badge";
+import { Button } from "../components/ui/button";
+import { Card } from "../components/ui/card";
+import { Input } from "../components/ui/input";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "../components/ui/table";
 import { api, type AccountResponse, type ApiKeySummary } from "../lib/api";
-
-const inputClass =
-  "h-11 w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm text-[var(--fg)] placeholder:text-[var(--fg-muted)]";
-const buttonClass =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--wx-partly)] px-4 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60";
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4">
+    <Card className="p-4">
       <div className="text-2xl font-semibold tabular-nums">{value.toLocaleString()}</div>
-      <div className="mt-1 text-xs text-[var(--fg-muted)]">{label}</div>
-    </div>
+      <div className="mt-1 text-xs text-muted-foreground">{label}</div>
+    </Card>
   );
 }
 
@@ -87,8 +94,8 @@ export function MyAccountPage() {
 
   if (!data) {
     return (
-      <div className="w-full p-4 sm:p-6">
-        <p className="flex items-center gap-2 text-[var(--fg-muted)]">
+      <div className="mx-auto w-full max-w-3xl p-4 sm:p-6">
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
           <Loader2 size={16} className="animate-spin" aria-hidden />
           Loading your account…
         </p>
@@ -102,184 +109,191 @@ export function MyAccountPage() {
   }
 
   return (
-    <div className="w-full max-w-3xl p-4 sm:p-6">
-      <header className="mb-6">
+    <div className="mx-auto w-full max-w-3xl space-y-6 p-4 sm:p-6">
+      <header>
         <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight">
-          <UserRound size={22} aria-hidden className="text-[var(--wx-partly)]" />
+          <UserRound size={20} aria-hidden className="text-[var(--wx-partly)]" />
           My account
         </h1>
       </header>
 
-      <section className="mb-6 rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4 sm:p-5">
+      <Card className="p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-base font-semibold">{account.display_name || account.email}</span>
-          <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--fg-muted)]">
+          <Badge variant={account.is_admin ? "default" : "outline"}>
             {account.is_admin ? "Admin" : "Registered"}
-          </span>
+          </Badge>
         </div>
-        <p className="mt-2 text-sm text-[var(--fg-muted)]">
+        <p className="mt-2 text-sm text-muted-foreground">
           {account.email} · Member since {new Date(account.created_at).toLocaleDateString()}
         </p>
-        <button
+        <Button
           type="button"
+          variant="outline"
+          className="mt-4"
           onClick={() =>
             void api.logout().then(() => {
               toast.success("Signed out");
               navigate("/account");
             })
           }
-          className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm hover:bg-[var(--bg-hover)]"
         >
-          <LogOut size={16} aria-hidden />
+          <LogOut aria-hidden />
           Sign out
-        </button>
-      </section>
+        </Button>
+      </Card>
 
-      <section aria-label="API keys" className="mb-6 rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4 sm:p-5">
+      <Card aria-label="API keys" className="p-4 sm:p-5">
         <h2 className="flex items-center gap-2 text-sm font-semibold">
           <KeyRound size={16} aria-hidden className="text-[var(--wx-partly)]" />
           API keys
         </h2>
-        <p className="mt-1 text-sm text-[var(--fg-muted)]">
+        <p className="mt-1 text-sm text-muted-foreground">
           Send a key as <code className="font-mono text-xs">Authorization: Bearer wegent_…</code> or{" "}
           <code className="font-mono text-xs">X-API-Key: wegent_…</code> to use the API as yourself.
         </p>
 
         <form onSubmit={onCreateKey} className="mt-3 flex max-w-md gap-2">
-          <input
-            className={inputClass}
+          <Input
             value={keyName}
             onChange={(e) => setKeyName(e.target.value)}
             placeholder="Key name (optional)"
             maxLength={80}
+            aria-label="Key name"
           />
-          <button type="submit" disabled={busy} className={buttonClass + " shrink-0"}>
-            {busy ? <Loader2 size={16} className="animate-spin" aria-hidden /> : null}
+          <Button type="submit" disabled={busy} className="shrink-0">
+            {busy ? <Loader2 className="animate-spin" aria-hidden /> : null}
             Create key
-          </button>
+          </Button>
         </form>
 
         {newKey ? (
-          <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
-            <p className="text-xs font-medium text-[var(--fg-muted)]">
+          <Card className="mt-3 bg-background p-3">
+            <p className="text-xs font-medium text-muted-foreground">
               Copy it now — this full key is shown only once.
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <code className="min-w-0 flex-1 break-all font-mono text-xs">{newKey}</code>
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => void copyNewKey()}
-                className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm hover:bg-[var(--bg-hover)]"
+                className="shrink-0"
               >
-                <Copy size={14} aria-hidden />
+                <Copy aria-hidden />
                 Copy
-              </button>
-              <button
+              </Button>
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => setNewKey(null)}
-                className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm hover:bg-[var(--bg-hover)]"
+                className="shrink-0"
               >
-                <Check size={14} aria-hidden />
+                <Check aria-hidden />
                 Done
-              </button>
+              </Button>
             </div>
-          </div>
+          </Card>
         ) : null}
 
         {keys.length ? (
-          <ul className="mt-4 divide-y divide-[var(--border)]">
+          <ul className="mt-4 divide-y divide-border">
             {keys.map((key) => {
               const revoked = key.revoked_at != null;
               return (
                 <li key={key.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3 text-sm">
                   <span className="font-medium">{key.name || "Unnamed key"}</span>
-                  <code className="font-mono text-xs text-[var(--fg-muted)]">{key.key_prefix}…</code>
-                  <span className={revoked ? "text-[var(--fg-muted)]" : "text-[var(--success)]"}>
+                  <code className="font-mono text-xs text-muted-foreground">{key.key_prefix}…</code>
+                  <Badge variant={revoked ? "outline" : "success"}>
                     {revoked ? "Revoked" : "Active"}
-                  </span>
-                  <span className="text-xs text-[var(--fg-muted)]">
+                  </Badge>
+                  <span className="text-xs text-muted-foreground">
                     Created {fmtDate(key.created_at)} · Last used {fmtDate(key.last_used_at)}
                   </span>
                   {!revoked ? (
-                    <button
+                    <Button
                       type="button"
+                      variant="outline"
+                      size="sm"
                       onClick={() => void onRevokeKey(key)}
-                      className="ml-auto inline-flex h-9 items-center rounded-lg border border-[var(--border)] px-3 text-sm hover:bg-[var(--bg-hover)]"
+                      className="ml-auto"
                     >
                       Revoke
-                    </button>
+                    </Button>
                   ) : null}
                 </li>
               );
             })}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-[var(--fg-muted)]">No API keys yet.</p>
+          <p className="mt-3 text-sm text-muted-foreground">No API keys yet.</p>
         )}
-      </section>
+      </Card>
 
-      <section aria-label="Your usage" className="mb-6">
+      <section aria-label="Your usage">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label="Total requests" value={usage.total_requests} />
           <Stat label="Total units" value={usage.total_units} />
           <Stat label="Today" value={usage.today_requests} />
           <Stat label="Last 7 days" value={usage.last_7d_requests} />
         </div>
-        <p className="mt-2 text-xs text-[var(--fg-muted)]">
+        <p className="mt-2 text-xs text-muted-foreground">
           Units weight live provider calls (location lookups and syncs) above cached reads.
         </p>
       </section>
 
       {usage.by_endpoint.length > 0 ? (
-        <section className="mb-6 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)]">
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-[var(--border)] text-left text-[var(--fg-muted)]">
-                <th className="px-4 py-3 font-medium">Endpoint</th>
-                <th className="px-4 py-3 text-right font-medium">Requests</th>
-                <th className="px-4 py-3 text-right font-medium">Units</th>
-              </tr>
-            </thead>
-            <tbody>
+        <Card className="overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>Endpoint</TableHead>
+                <TableHead className="text-right">Requests</TableHead>
+                <TableHead className="text-right">Units</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {usage.by_endpoint.map((row) => (
-                <tr key={row.endpoint} className="border-b border-[var(--border)] last:border-0 hover:bg-[var(--bg-hover)]">
-                  <td className="px-4 py-2.5 font-mono text-xs">{row.endpoint}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{row.requests.toLocaleString()}</td>
-                  <td className="px-4 py-2.5 text-right tabular-nums">{row.units.toLocaleString()}</td>
-                </tr>
+                <TableRow key={row.endpoint}>
+                  <TableCell className="font-mono text-xs">{row.endpoint}</TableCell>
+                  <TableCell className="text-right tabular-nums">{row.requests.toLocaleString()}</TableCell>
+                  <TableCell className="text-right tabular-nums">{row.units.toLocaleString()}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-        </section>
+            </TableBody>
+          </Table>
+        </Card>
       ) : null}
 
       {usage.recent.length > 0 ? (
-        <section className="rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] p-4 sm:p-5">
+        <Card className="p-4 sm:p-5">
           <h2 className="mb-3 text-sm font-semibold">Recent activity</h2>
           <ul className="flex flex-col gap-1.5 text-sm">
             {usage.recent.map((event, i) => (
               <li key={`${event.created_at}-${i}`} className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-mono text-xs text-[var(--fg-muted)]">
+                <span className="font-mono text-xs text-muted-foreground">
                   {new Date(event.created_at).toLocaleString()}
                 </span>
                 <span className="font-mono text-xs">
                   {event.method} {event.endpoint}
                 </span>
-                <span className="text-xs text-[var(--fg-muted)]">
+                <span className="text-xs text-muted-foreground">
                   {event.status_code} · {event.cost_units}u
                 </span>
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       ) : null}
 
-      <p className="mt-4 text-xs text-[var(--fg-muted)]">
+      <p className="text-xs text-muted-foreground">
         Looking for sign-in?{" "}
         <Link
           to="/account"
           state={{ backgroundLocation: { pathname: location.pathname, search: location.search, hash: location.hash } }}
-          className="underline hover:text-[var(--fg)]"
+          className="underline hover:text-foreground"
         >
           Go to Account
         </Link>

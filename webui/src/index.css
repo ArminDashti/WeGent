@@ -1,11 +1,12 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 @import "./styles/cursor-theme.css";
 @import "leaflet/dist/leaflet.css";
 
 /* Class-based dark mode (`.dark` on <html>, set by lib/theme.tsx) instead of the OS media query. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-chrome: var(--bg-chrome);
@@ -19,6 +20,42 @@
   --color-danger: var(--danger);
   --color-success: var(--success);
   --color-warning: var(--warning);
+
+  /* shadcn/ui tokens mapped onto the Cursor Dark/Light palette (cursor-theme.css). */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--bg-chrome);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--bg-elevated);
+  --color-popover-foreground: var(--fg);
+  --color-primary-foreground: var(--primary-fg);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-fg);
+  --color-muted: var(--bg-hover);
+  --color-muted-foreground: var(--fg-muted);
+  --color-accent: var(--bg-selected);
+  --color-accent-foreground: var(--fg);
+  --color-destructive: var(--danger);
+  --color-destructive-foreground: var(--primary-fg);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-sidebar: var(--bg-chrome);
+  --color-sidebar-foreground: var(--fg);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-fg);
+  --color-sidebar-accent: var(--bg-selected);
+  --color-sidebar-accent-foreground: var(--fg);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--primary);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 * {

@@ -1,5 +1,6 @@
 import { Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
-import clsx from "clsx";
+import { Button } from "./ui/button";
+import { cn } from "@/lib/utils";
 import { useTheme, type ThemePreference } from "../lib/theme";
 
 const OPTIONS: { value: ThemePreference; label: string; icon: LucideIcon }[] = [
@@ -12,35 +13,37 @@ export function ThemeToggle({ collapsed }: { collapsed: boolean }) {
   const { preference, setTheme } = useTheme();
 
   return (
-    <div className="border-t border-[var(--border)] p-2">
+    <div className="border-t border-border p-2">
       <div
         role="group"
         aria-label="Theme"
-        className={clsx(
-          "gap-1 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-1",
+        className={cn(
+          "gap-1 rounded-md border border-border bg-background p-1",
           collapsed ? "flex flex-col" : "flex",
         )}
       >
         {OPTIONS.map(({ value, label, icon: Icon }) => {
           const active = preference === value;
           return (
-            <button
+            <Button
               key={value}
               type="button"
+              variant="ghost"
+              size="sm"
               aria-pressed={active}
               aria-label={`${label} theme`}
               title={`${label} theme`}
               onClick={() => setTheme(value)}
-              className={clsx(
-                "inline-flex h-9 items-center justify-center gap-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors duration-150",
-                collapsed ? "w-full px-2" : "flex-1 px-1.5",
+              className={cn(
+                "h-8 gap-1.5 px-2 text-xs",
+                collapsed ? "w-full" : "flex-1",
                 active
-                  ? "bg-[var(--bg-selected)] text-[var(--fg)]"
-                  : "text-[var(--fg-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--fg)]",
+                  ? "bg-accent text-foreground hover:bg-accent"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               <Icon size={14} aria-hidden className="shrink-0" />
-            </button>
+            </Button>
           );
         })}
       </div>

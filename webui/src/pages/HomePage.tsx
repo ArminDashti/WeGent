@@ -20,9 +20,12 @@ import {
   X,
 } from "lucide-react";
 import { toast } from "sonner";
-import clsx from "clsx";
 import { PrecipChance } from "../components/PrecipChance";
 import { WeatherBackdrop } from "../components/WeatherBackdrop";
+import { Button } from "../components/ui/button";
+import { Card, CardContent } from "../components/ui/card";
+import { Input } from "../components/ui/input";
+import { Skeleton } from "../components/ui/skeleton";
 import {
   api,
   REFRESH_INTERVAL_MS,
@@ -31,6 +34,7 @@ import {
 } from "../lib/api";
 import { temp } from "../lib/format";
 import { weatherGlyph } from "../lib/weatherIcon";
+import { cn } from "@/lib/utils";
 import {
   clearRecentSearches,
   loadCitiesCache,
@@ -324,8 +328,8 @@ export function HomePage() {
       transition={{ type: "spring", bounce: 0, duration: 0.4 }}
     >
       {/* ---------- Hero + search ---------- */}
-      <section className="relative rounded-2xl border border-[var(--border)] bg-[var(--bg-chrome)]">
-        <div className="absolute inset-0 overflow-hidden rounded-2xl">
+      <Card className="relative overflow-hidden rounded-xl">
+        <div className="absolute inset-0 overflow-hidden rounded-xl">
           {featured ? (
             <WeatherBackdrop
               code={featured.weather_code}
@@ -336,14 +340,14 @@ export function HomePage() {
           ) : null}
         </div>
         <div className="relative p-5 sm:p-7">
-          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wide text-[var(--fg-muted)] uppercase">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
             <Sparkles size={13} aria-hidden className="text-[var(--wx-partly)]" />
             {greeting} · {dateLine} · Tehran {clock}
           </p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
             Iran weather, at a glance
           </h1>
-          <p className="mt-1 max-w-xl text-sm text-[var(--fg-muted)]">
+          <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Search any city or town in Iran — or pick up where you left off. Your places are
             saved in this browser.
           </p>
@@ -351,9 +355,13 @@ export function HomePage() {
           <div className="mt-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             {/* Search */}
             <div className="relative w-full max-w-xl">
-              <div className="flex h-12 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3 shadow-sm focus-within:border-[var(--primary)]">
-                <Search size={18} aria-hidden className="shrink-0 text-[var(--fg-muted)]" />
-                <input
+              <div className="relative">
+                <Search
+                  size={18}
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
+                />
+                <Input
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -368,20 +376,26 @@ export function HomePage() {
                   aria-controls="home-search-options"
                   aria-label="Search cities in Iran"
                   placeholder="Search any city in Iran… e.g. Rasht, Yazd, تهران"
-                  className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[var(--fg-placeholder)]"
+                  className="h-12 rounded-lg bg-elevated pr-10 pl-10 shadow-sm"
                 />
                 {remoteLoading ? (
-                  <Loader2 size={16} className="animate-spin text-[var(--wx-rain)]" aria-hidden />
+                  <Loader2
+                    size={16}
+                    className="absolute top-1/2 right-3 -translate-y-1/2 animate-spin text-[var(--wx-rain)]"
+                    aria-hidden
+                  />
                 ) : trimmedQuery ? (
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon-sm"
                     aria-label="Clear search"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => setQuery("")}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--fg-muted)] hover:bg-[var(--bg-hover)]"
+                    className="absolute top-1/2 right-1.5 -translate-y-1/2 text-muted-foreground"
                   >
                     <X size={15} />
-                  </button>
+                  </Button>
                 ) : null}
               </div>
 
@@ -389,26 +403,28 @@ export function HomePage() {
                 <div
                   id="home-search-options"
                   role="listbox"
-                  className="absolute inset-x-0 top-full z-30 mt-2 max-h-[420px] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-1.5 shadow-xl"
+                  className="absolute inset-x-0 top-full z-30 mt-2 max-h-[420px] overflow-y-auto rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-xl"
                 >
                   {trimmedQuery.length < 2 ? (
                     recent.length ? (
                       <>
                         <div className="flex items-center justify-between px-2 pt-1.5 pb-1">
-                          <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-[var(--fg-muted)] uppercase">
+                          <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                             <History size={12} aria-hidden /> Recent searches
                           </span>
-                          <button
+                          <Button
                             type="button"
+                            variant="link"
+                            size="sm"
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => {
                               clearRecentSearches();
                               setRecent([]);
                             }}
-                            className="text-[11px] font-medium text-[var(--link)] hover:underline"
+                            className="h-auto p-0 text-[11px]"
                           >
                             Clear
-                          </button>
+                          </Button>
                         </div>
                         {recent.map((item) =>
                           item.kind === "city" ? (
@@ -419,11 +435,11 @@ export function HomePage() {
                               aria-selected={false}
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => openRecent(item)}
-                              className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm hover:bg-[var(--bg-hover)]"
+                              className="flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm hover:bg-muted"
                             >
                               <MapPin size={15} aria-hidden className="shrink-0 text-[var(--wx-rain)]" />
                               <span className="min-w-0 flex-1 truncate font-medium">{item.label}</span>
-                              <span className="text-xs text-[var(--fg-muted)]">Tracked city</span>
+                              <span className="text-xs text-muted-foreground">Tracked city</span>
                             </button>
                           ) : (
                             <button
@@ -433,11 +449,11 @@ export function HomePage() {
                               aria-selected={false}
                               onMouseDown={(e) => e.preventDefault()}
                               onClick={() => openRecent(item)}
-                              className="flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm hover:bg-[var(--bg-hover)]"
+                              className="flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm hover:bg-muted"
                             >
                               <MapPin size={15} aria-hidden className="shrink-0 text-[var(--wx-partly)]" />
                               <span className="min-w-0 flex-1 truncate font-medium">{item.place.name}</span>
-                              <span className="truncate text-xs text-[var(--fg-muted)]">
+                              <span className="truncate text-xs text-muted-foreground">
                                 {[item.place.admin1, item.place.country].filter(Boolean).join(" · ")}
                               </span>
                             </button>
@@ -445,7 +461,7 @@ export function HomePage() {
                         )}
                       </>
                     ) : (
-                      <p className="px-3 py-3 text-sm text-[var(--fg-muted)]">
+                      <p className="px-3 py-3 text-sm text-muted-foreground">
                         Type at least 2 characters to search every city and town in Iran.
                       </p>
                     )
@@ -453,7 +469,7 @@ export function HomePage() {
                     <>
                       {localMatches.length ? (
                         <>
-                          <p className="px-2 pt-1.5 pb-1 text-[11px] font-semibold tracking-wide text-[var(--fg-muted)] uppercase">
+                          <p className="px-2 pt-1.5 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                             Tracked cities
                           </p>
                           {localMatches.map((city, i) => {
@@ -468,25 +484,25 @@ export function HomePage() {
                                 onMouseDown={(e) => e.preventDefault()}
                                 onMouseEnter={() => setActiveIndex(i)}
                                 onClick={() => openCity(city)}
-                                className={clsx(
-                                  "flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm",
-                                  active ? "bg-[var(--bg-hover)]" : "hover:bg-[var(--bg-hover)]",
+                                className={cn(
+                                  "flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm hover:bg-muted",
+                                  active && "bg-muted",
                                 )}
                               >
                                 <MapPin size={15} aria-hidden className="shrink-0 text-[var(--wx-rain)]" />
                                 <span className="min-w-0 flex-1 truncate font-medium">{city.name_en}</span>
                                 <Icon size={16} aria-hidden className={wxColor} />
-                                <span className="tabular-nums font-semibold">{temp(city.temp_c)}</span>
+                                <span className="font-semibold tabular-nums">{temp(city.temp_c)}</span>
                               </button>
                             );
                           })}
                         </>
                       ) : null}
-                      <p className="px-2 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-[var(--fg-muted)] uppercase">
+                      <p className="px-2 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase">
                         All places in Iran
                       </p>
                       {remoteLoading ? (
-                        <p className="flex items-center gap-2 px-2 py-2.5 text-sm text-[var(--fg-muted)]">
+                        <p className="flex items-center gap-2 px-2 py-2.5 text-sm text-muted-foreground">
                           <Loader2 size={15} className="animate-spin" aria-hidden /> Searching Iran…
                         </p>
                       ) : remoteHits.length ? (
@@ -503,26 +519,26 @@ export function HomePage() {
                               onMouseDown={(e) => e.preventDefault()}
                               onMouseEnter={() => setActiveIndex(index)}
                               onClick={() => openPlace(hitToSaved(hit))}
-                              className={clsx(
-                                "flex w-full items-center gap-2.5 rounded-lg px-2 py-2 text-left text-sm",
-                                active ? "bg-[var(--bg-hover)]" : "hover:bg-[var(--bg-hover)]",
+                              className={cn(
+                                "flex w-full items-center gap-2.5 rounded-md px-2 py-2 text-left text-sm hover:bg-muted",
+                                active && "bg-muted",
                               )}
                             >
                               <MapPin size={15} aria-hidden className="shrink-0 text-[var(--wx-partly)]" />
                               <span className="min-w-0 flex-1 truncate">
                                 <span className="font-medium">{hit.name ?? "Unknown place"}</span>
-                                <span className="ml-2 truncate text-xs text-[var(--fg-muted)]">
+                                <span className="ml-2 truncate text-xs text-muted-foreground">
                                   {[hit.admin1, hit.country, population].filter(Boolean).join(" · ")}
                                 </span>
                               </span>
-                              <span className="shrink-0 text-xs font-medium text-[var(--link)]">
+                              <span className="shrink-0 text-xs font-medium text-link">
                                 View &amp; save
                               </span>
                             </button>
                           );
                         })
                       ) : remoteDone ? (
-                        <p className="px-2 py-2.5 text-sm text-[var(--fg-muted)]">
+                        <p className="px-2 py-2.5 text-sm text-muted-foreground">
                           No places in Iran match “{debouncedQuery}”.
                         </p>
                       ) : null}
@@ -533,16 +549,18 @@ export function HomePage() {
 
               {popular.length ? (
                 <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                  <span className="text-xs text-[var(--fg-muted)]">Popular:</span>
+                  <span className="text-xs text-muted-foreground">Popular:</span>
                   {popular.map((city) => (
-                    <button
+                    <Button
                       key={city.slug}
                       type="button"
+                      variant="outline"
+                      size="sm"
                       onClick={() => openCity(city)}
-                      className="rounded-full border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium transition-colors hover:border-[var(--primary)] hover:text-[var(--link)]"
+                      className="h-7 rounded-full bg-elevated px-2.5 text-xs"
                     >
                       {city.name_en}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               ) : null}
@@ -552,18 +570,18 @@ export function HomePage() {
             {featured && FeaturedIcon ? (
               <div className="flex items-end gap-4 lg:pb-1">
                 <div>
-                  <p className="flex items-center gap-1.5 text-xs font-medium text-[var(--fg-muted)]">
+                  <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <Star size={12} aria-hidden className="text-[var(--warning)]" />
                     {favorites.includes(featured.slug) ? "Your top city" : "Featured now"}
                   </p>
                   <Link
                     to={`/cities/${featured.slug}`}
-                    className="mt-0.5 inline-flex items-center gap-1 text-lg font-semibold hover:text-[var(--link)]"
+                    className="mt-0.5 inline-flex items-center gap-1 text-lg font-semibold hover:text-link"
                   >
                     {featured.name_en}
                     <ArrowRight size={16} aria-hidden />
                   </Link>
-                  <p className="text-sm text-[var(--fg-muted)]">{featured.label_en}</p>
+                  <p className="text-sm text-muted-foreground">{featured.label_en}</p>
                 </div>
                 <FeaturedIcon
                   size={44}
@@ -577,10 +595,13 @@ export function HomePage() {
             ) : null}
           </div>
         </div>
-      </section>
+      </Card>
 
       {fromCache && loadError ? (
-        <p className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-chrome)] px-3 py-2 text-xs text-[var(--fg-muted)]" role="status">
+        <p
+          className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 text-xs text-muted-foreground"
+          role="status"
+        >
           <Clock size={13} aria-hidden />
           Live refresh failed — showing the copy saved in this browser from your last visit.
         </p>
@@ -589,18 +610,18 @@ export function HomePage() {
       {/* ---------- Saved places (browser storage) ---------- */}
       {savedPlaces.length ? (
         <section aria-label="Saved places">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold">
+          <h2 className="mb-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
             <Bookmark size={16} aria-hidden className="text-[var(--wx-partly)]" />
             Saved in this browser
-            <span className="text-xs font-normal text-[var(--fg-muted)]">
+            <span className="text-xs font-normal text-muted-foreground">
               Places you opened from search — stored locally, no account needed
             </span>
           </h2>
           <div className="scrollbar-thin flex gap-3 overflow-x-auto pb-1">
             {savedPlaces.map((place) => (
-              <div
+              <Card
                 key={`${place.lat},${place.lon}`}
-                className="group w-52 shrink-0 rounded-xl border border-[var(--border)] bg-[var(--bg-chrome)] p-3.5 transition-colors hover:border-[var(--primary)]"
+                className="group w-52 shrink-0 p-3.5 transition-colors hover:border-primary"
               >
                 <div className="flex items-start justify-between gap-2">
                   <button
@@ -609,23 +630,25 @@ export function HomePage() {
                     className="min-w-0 text-left"
                   >
                     <span className="block truncate font-semibold">{place.name}</span>
-                    <span className="mt-0.5 block truncate text-xs text-[var(--fg-muted)]">
+                    <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                       {[place.admin1, place.country].filter(Boolean).join(" · ") || "Iran"}
                     </span>
-                    <span className="mt-1 block text-[11px] text-[var(--fg-muted)] tabular-nums">
+                    <span className="mt-1 block text-[11px] text-muted-foreground tabular-nums">
                       {place.lat.toFixed(2)}°, {place.lon.toFixed(2)}°
                     </span>
                   </button>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon-sm"
                     aria-label={`Remove ${place.name} from saved places`}
                     onClick={() => setSavedPlaces(removeSavedPlace(place))}
-                    className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--fg-muted)] opacity-0 transition-opacity group-hover:opacity-100 hover:bg-[var(--bg-hover)] hover:text-[var(--danger)] focus-visible:opacity-100"
+                    className="shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-destructive focus-visible:opacity-100"
                   >
                     <X size={14} />
-                  </button>
+                  </Button>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         </section>
@@ -667,20 +690,20 @@ export function HomePage() {
       {/* ---------- City grid ---------- */}
       <section aria-label="Tracked cities">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold">
             <MapPin size={16} aria-hidden className="text-[var(--wx-rain)]" />
             Tracked cities
             {cities.length ? (
-              <span className="text-xs font-normal text-[var(--fg-muted)]">
+              <span className="text-xs font-normal text-muted-foreground">
                 {cities.length} cities · ★ to keep favourites on top
               </span>
             ) : null}
           </h2>
           <div className="flex gap-3 text-xs font-medium">
-            <Link to="/map" className="inline-flex items-center gap-1 text-[var(--link)] hover:underline">
+            <Link to="/map" className="inline-flex items-center gap-1 text-link hover:underline">
               Open map <ArrowRight size={12} aria-hidden />
             </Link>
-            <Link to="/forecast" className="inline-flex items-center gap-1 text-[var(--link)] hover:underline">
+            <Link to="/forecast" className="inline-flex items-center gap-1 text-link hover:underline">
               6-day forecast <ArrowRight size={12} aria-hidden />
             </Link>
           </div>
@@ -689,44 +712,47 @@ export function HomePage() {
         {loading && !cities.length ? (
           <CityGridSkeleton />
         ) : !cities.length ? (
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-chrome)] p-5">
-            <p className="text-sm font-medium">Could not load cities</p>
-            <p className="mt-1 text-sm text-[var(--fg-muted)]">
-              The weather service did not respond. Search above still works for any place in Iran.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setLoading(true);
-                void loadCities();
-              }}
-              className="mt-4 inline-flex h-10 items-center rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 text-sm font-medium hover:bg-[var(--bg-hover)]"
-            >
-              Retry
-            </button>
-          </div>
+          <Card>
+            <CardContent className="p-5">
+              <p className="text-sm font-medium">Could not load cities</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                The weather service did not respond. Search above still works for any place in Iran.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                className="mt-4"
+                onClick={() => {
+                  setLoading(true);
+                  void loadCities();
+                }}
+              >
+                Retry
+              </Button>
+            </CardContent>
+          </Card>
         ) : (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {sortedCities.map((city) => {
               const { Icon, className: wxColor } = weatherGlyph(city.weather_code);
               const isFavorite = favorites.includes(city.slug);
               return (
-                <div
+                <Card
                   key={city.slug}
-                  className="group relative rounded-xl border border-[var(--border)] bg-[var(--bg-chrome)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--primary)] hover:shadow-md"
+                  className="group relative transition-all duration-150 hover:-translate-y-0.5 hover:border-primary hover:shadow-md"
                 >
-                  <Link to={`/cities/${city.slug}`} className="block" aria-label={`Open ${city.name_en}`}>
+                  <Link to={`/cities/${city.slug}`} className="block p-4" aria-label={`Open ${city.name_en}`}>
                     <div className="flex items-start justify-between gap-3 pr-8">
                       <div className="min-w-0">
                         <h3 className="truncate font-semibold">{city.name_en}</h3>
-                        <p className="mt-0.5 truncate text-xs text-[var(--fg-muted)]">{city.label_en}</p>
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">{city.label_en}</p>
                       </div>
                       <span className="flex shrink-0 items-center gap-1.5">
                         <Icon size={22} aria-hidden className={wxColor} />
                         <span className="text-2xl font-semibold tabular-nums">{temp(city.temp_c)}</span>
                       </span>
                     </div>
-                    <div className="mt-3 flex items-center gap-4 border-t border-[var(--border)] pt-3 text-xs text-[var(--fg-muted)]">
+                    <div className="mt-3 flex items-center gap-4 border-t border-border pt-3 text-xs text-muted-foreground">
                       <span className="inline-flex items-center gap-1 tabular-nums">
                         <Droplets size={12} aria-hidden className="text-[var(--wx-humidity)]" />
                         {city.humidity != null ? `${Math.round(city.humidity)}%` : "—"}
@@ -746,20 +772,24 @@ export function HomePage() {
                       />
                     </div>
                   </Link>
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="icon-sm"
                     aria-label={isFavorite ? `Unstar ${city.name_en}` : `Star ${city.name_en}`}
                     aria-pressed={isFavorite}
                     title={isFavorite ? "Remove from favourites" : "Pin to top"}
                     onClick={() => toggleFavorite(city.slug)}
-                    className={clsx(
-                      "absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-md transition-colors hover:bg-[var(--bg-hover)]",
-                      isFavorite ? "text-[var(--warning)]" : "text-[var(--fg-muted)] opacity-0 group-hover:opacity-100 focus-visible:opacity-100",
+                    className={cn(
+                      "absolute top-2 right-2 size-7",
+                      isFavorite
+                        ? "text-[var(--warning)]"
+                        : "text-muted-foreground opacity-0 group-hover:opacity-100 focus-visible:opacity-100",
                     )}
                   >
                     <Star size={15} fill={isFavorite ? "currentColor" : "none"} aria-hidden />
-                  </button>
-                </div>
+                  </Button>
+                </Card>
               );
             })}
           </div>
@@ -783,14 +813,14 @@ function KpiTile({
   sub?: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--bg-chrome)] p-3.5">
-      <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-[var(--fg-muted)] uppercase">
+    <Card className="p-3.5">
+      <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
         <Icon size={13} aria-hidden className={iconClass} />
         {label}
       </p>
       <p className="mt-1 truncate text-base font-semibold tabular-nums">{value}</p>
-      {sub ? <p className="mt-0.5 text-xs text-[var(--fg-muted)]">{sub}</p> : null}
-    </div>
+      {sub ? <p className="mt-0.5 text-xs text-muted-foreground">{sub}</p> : null}
+    </Card>
   );
 }
 
@@ -798,10 +828,7 @@ function CityGridSkeleton() {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true">
       {Array.from({ length: 8 }, (_, i) => (
-        <div
-          key={i}
-          className="h-28 animate-pulse rounded-xl border border-[var(--border)] bg-[var(--bg-chrome)]"
-        />
+        <Skeleton key={i} className="h-28 rounded-lg border border-border bg-card" />
       ))}
       <span className="sr-only">Loading cities…</span>
     </div>
